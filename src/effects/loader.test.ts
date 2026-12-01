@@ -1,4 +1,4 @@
-import { afterEach, describe, expect, it, vi } from "vitest";
+import { afterEach, describe, expect, expectTypeOf, it, vi } from "vitest";
 import { createEffectLoader, createLatest, whenIdle, type EffectEntry } from "./loader";
 import { defineEffect, defineEffectMeta, type EffectDefinition } from "./types";
 
@@ -42,10 +42,9 @@ describe("defineEffect", () => {
       create: () => ({
         resize() {},
         frame(_dt, p) {
-          const speed: number = p.speed;
+          expectTypeOf(p.speed).toEqualTypeOf<number>();
           // @ts-expect-error: not in the schema.
-          void p.missing;
-          void speed;
+          expectTypeOf(p.missing).toBeUnknown();
         },
       }),
     });

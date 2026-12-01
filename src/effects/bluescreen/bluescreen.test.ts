@@ -109,7 +109,7 @@ describe("blue screen", () => {
         (c) => c.method === "fillText" && String(c.args[0]).endsWith("% complete"),
       );
       if (painted) {
-        percent = Number.parseInt(String(painted.args[0]), 10);
+        percent = Number(String(painted.args[0]).replace("% complete", ""));
       }
       shown.push(percent);
     }
