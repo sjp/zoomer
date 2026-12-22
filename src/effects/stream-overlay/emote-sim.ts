@@ -345,7 +345,7 @@ export function createEmoteWall(): EmoteWall {
     },
     pose(i, layout, scale, size, out) {
       const e = emotes[i] as Emote | undefined;
-      if (e === undefined || !e.live) {
+      if (e?.live !== true) {
         return false;
       }
       const age = time - e.birth;
